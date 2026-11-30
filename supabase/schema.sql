@@ -160,3 +160,21 @@ create policy "hg_admins lisent cv" on storage.objects for select
 
 revoke execute on function hg_changer_statut(uuid, text, text) from public, anon;
 grant execute on function hg_changer_statut(uuid, text, text) to authenticated;
+
+-- Administrateurs désignés par e-mail (le compte peut être créé après coup)
+create table if not exists hg_admin_emails (
+  email text primary key check (email = lower(email)),
+  created_at timestamptz not null default now()
+);
+alter table hg_admin_emails enable row level security;
+create policy "hg_admins lisent hg_admin_emails" on hg_admin_emails for select using (hg_est_admin());
+
+create or replace function hg_est_admin() returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from hg_admins where user_id = auth.uid())
+      or exists (select 1 from hg_admin_emails e
+                 join auth.users u on lower(u.email) = e.email
+                 where u.id = auth.uid() and u.email_confirmed_at is not null);
+$$;
+
+insert into hg_admin_emails (email) values ('lagrace.pservice@live.fr') on conflict do nothing;
