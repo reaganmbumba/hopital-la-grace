@@ -4,6 +4,7 @@ Site statique (HTML/CSS/JS, sans compilation) + Supabase pour les candidatures.
 
 ## Pages
 - index.html : accueil · a-propos.html : histoire, mission, direction · services.html : 12 services
+- service.html?id=… : fiche détaillée de chaque service · article.html?id=… : conseils santé (diabète, paludisme)
 - contact.html : coordonnées + demande de rendez-vous en ligne
 - carrieres.html : offres d'emploi, candidature en ligne avec CV, candidature spontanée
 - suivi.html : suivi du dossier (numéro LG-AA-XXXXXX + e-mail)

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conseil santé — Centre Hospitalier La Grâce</title>
+  <meta name="description" content="Urgences 24h/24, maternité, pédiatrie, chirurgie, cardiologie, laboratoire, radiologie, ophtalmologie, hospitalisation au Centre Hospitalier La Grâce, Muanda.">
+  <meta name="theme-color" content="#0b3b2e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,600&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+</head>
+<body data-page="accueil">
+  <div id="entete"></div>
+  <main>
+    <section class="heros-page">
+      <div class="conteneur">
+        <div class="fil"><a href="index.html">Accueil</a> / <a href="index.html#actualites">Conseils santé</a></div>
+        <h1 id="a-titre"></h1>
+        <p id="a-meta"></p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="conteneur article-conteneur">
+        <div class="image-cadre article-image" id="a-visuel"></div>
+        <p class="article-chapo" id="a-chapo"></p>
+        <div id="a-corps"></div>
+        <div class="bloc-urgence" style="margin-top:40px;background:linear-gradient(120deg,var(--vert-700),var(--vert-900))">
+          <div><h2 style="font-size:1.4rem">Un doute ? Consultez-nous.</h2><p>Nos équipes vous reçoivent tous les jours, et les urgences sont ouvertes 24h/24.</p></div>
+          <a class="btn btn-blanc" href="contact.html#rendez-vous">Prendre rendez-vous</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="pied"></div>
+  <script src="js/layout.js"></script>
+  <script src="js/donnees.js"></script>
+  <script>
+    const id = new URLSearchParams(location.search).get("id");
+    const a = ARTICLES.find((x) => x.id === id) || ARTICLES[0];
+    document.title = a.titre + " — Centre Hospitalier La Grâce";
+    document.getElementById("a-titre").textContent = a.titre;
+    document.getElementById("a-meta").textContent = "Conseil santé · " + dateFr(a.date) + " · " + a.lecture + " min de lecture";
+    document.getElementById("a-chapo").textContent = a.chapo;
+    document.getElementById("a-visuel").innerHTML = '<img src="' + a.img + '" alt="">';
+    document.getElementById("a-corps").innerHTML = a.sections.map(blocDetail).join("");
+  </script>
+</body>
+</html>

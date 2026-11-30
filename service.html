@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service — Centre Hospitalier La Grâce</title>
+  <meta name="description" content="Urgences 24h/24, maternité, pédiatrie, chirurgie, cardiologie, laboratoire, radiologie, ophtalmologie, hospitalisation au Centre Hospitalier La Grâce, Muanda.">
+  <meta name="theme-color" content="#0b3b2e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,600&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+</head>
+<body data-page="services">
+  <div id="entete"></div>
+  <main>
+    <section class="heros-page">
+      <div class="conteneur">
+        <div class="fil"><a href="index.html">Accueil</a> / <a href="services.html">Services</a> / <span id="fil-nom"></span></div>
+        <h1 id="s-titre"></h1>
+        <p id="s-chapo"></p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="conteneur detail-grille">
+        <article id="s-corps"></article>
+        <aside class="detail-cote">
+          <div class="image-cadre" id="s-visuel"></div>
+          <div class="carte" style="margin-top:20px">
+            <h3>Besoin de ce service ?</h3>
+            <p style="margin-bottom:16px">Demandez un rendez-vous en ligne, ou appelez-nous. En cas d'urgence, le service est ouvert 24h/24.</p>
+            <a class="btn btn-primaire" style="width:100%" href="contact.html#rendez-vous"><i data-ico="calendrier"></i> Demander un rendez-vous</a>
+            <a class="btn btn-contour" style="width:100%;margin-top:10px" href="tel:+243898370663"><i data-ico="tel"></i> +243 89 83 70 663</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <section class="section gris">
+      <div class="conteneur">
+        <div class="entete-section"><span class="surtitre">À découvrir aussi</span><h2>Nos autres services</h2></div>
+        <div class="grille-3" id="autres"></div>
+      </div>
+    </section>
+  </main>
+  <div id="pied"></div>
+  <script src="js/layout.js"></script>
+  <script src="js/donnees.js"></script>
+  <script>
+    const id = new URLSearchParams(location.search).get("id");
+    const s = SERVICES.find((x) => x.id === id) || SERVICES[0];
+    document.title = s.nom + " — Centre Hospitalier La Grâce";
+    document.getElementById("fil-nom").textContent = s.nom;
+    document.getElementById("s-titre").textContent = s.nom;
+    document.getElementById("s-chapo").textContent = s.texte;
+    document.getElementById("s-corps").innerHTML = (s.details || []).map(blocDetail).join("");
+    document.getElementById("s-visuel").innerHTML = '<div class="visuel-icone">' + icone(s.ico) + '</div>' + (s.img ? '<img src="' + s.img + '" alt="' + echapper(s.nom) + '">' : "");
+    document.getElementById("autres").innerHTML = SERVICES.filter((x) => x.id !== s.id).slice(0, 3).map(carteService).join("");
+  </script>
+</body>
+</html>

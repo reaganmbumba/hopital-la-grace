@@ -11,7 +11,7 @@
   <meta name="theme-color" content="#0b3b2e">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,600&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/config.js"></script>
 </head>
@@ -19,20 +19,41 @@
   <div id="entete"></div>
 
   <main>
-    <section class="heros">
-      <img class="fond-img" src="assets/img/facade.webp" alt="">
-      <div class="conteneur">
-        <span class="pastille"><span class="point"></span> Ouvert 24h/24 · 7 jours sur 7</span>
-        <h1>Un hôpital moderne au cœur de la ville côtière de Muanda</h1>
-        <p class="chapo">Votre santé, notre priorité. Des soins de qualité dans un environnement chaleureux et moderne, pour toute la famille.</p>
-        <div class="actions">
-          <a class="btn btn-blanc" href="contact.html#rendez-vous"><i data-ico="calendrier"></i> Prendre rendez-vous</a>
-          <a class="btn btn-urgence" href="tel:+243898370663"><i data-ico="tel"></i> Urgences : +243 89 83 70 663</a>
+    <section class="heros heros-v2">
+      <div class="conteneur heros-grille">
+        <div class="heros-texte">
+          <span class="pastille"><span class="point"></span> Ouvert 24h/24 · 7 jours sur 7</span>
+          <h1>Des soins de qualité, <em>au cœur de Muanda</em></h1>
+          <p class="chapo">Votre santé, notre priorité. Le Centre Hospitalier La Grâce accueille toute la famille dans un environnement chaleureux et moderne, de jour comme de nuit.</p>
+          <div class="actions">
+            <a class="btn btn-blanc" href="contact.html#rendez-vous"><i data-ico="calendrier"></i> Prendre rendez-vous</a>
+            <a class="btn btn-urgence" href="tel:+243898370663"><i data-ico="tel"></i> Urgences 24h/24</a>
+          </div>
+          <div class="heros-confiance">
+            <div><strong>Depuis 1991</strong><span>au service de la population</span></div>
+            <div><strong>2 sites</strong><span>La Grâce Ville et Vulumba</span></div>
+          </div>
+        </div>
+        <div class="heros-visuel">
+          <div class="heros-photo"><img src="assets/img/facade.webp" alt="Façade du Centre Hospitalier La Grâce à Muanda"></div>
+          <div class="flottant f-haut"><span class="ico-rond rouge"><i data-ico="ambulance"></i></span><div><strong>Urgences</strong><span>+243 89 83 70 663</span></div></div>
+          <div class="flottant f-bas"><span class="ico-rond"><i data-ico="medecin"></i></span><div><strong>10+ spécialistes</strong><span>12 services médicaux</span></div></div>
         </div>
       </div>
     </section>
 
-    <section class="chiffres">
+    <section class="acces-rapide">
+      <div class="conteneur">
+        <div class="tuiles">
+          <a class="tuile" href="contact.html#rendez-vous"><span class="ico-rond"><i data-ico="calendrier"></i></span><span><strong>Rendez-vous</strong><small>Demande en ligne</small></span><i data-ico="fleche" class="icone fl"></i></a>
+          <a class="tuile" href="services.html"><span class="ico-rond"><i data-ico="coeur"></i></span><span><strong>Nos services</strong><small>12 services</small></span><i data-ico="fleche" class="icone fl"></i></a>
+          <a class="tuile" href="carrieres.html"><span class="ico-rond"><i data-ico="malette"></i></span><span><strong>Carrières</strong><small>Postuler en ligne</small></span><i data-ico="fleche" class="icone fl"></i></a>
+          <a class="tuile" href="contact.html"><span class="ico-rond"><i data-ico="lieu"></i></span><span><strong>Nous trouver</strong><small>Quartier Océan</small></span><i data-ico="fleche" class="icone fl"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="chiffres chiffres-v2">
       <div class="conteneur">
         <div class="grille">
           <div class="chiffre"><strong>1991</strong><span>Au service de Muanda depuis</span></div>
@@ -134,11 +155,11 @@
         <div class="grille-3">
           <article class="carte actu">
             <div class="visuel"><img src="assets/img/actualites/diabete.png" alt="" loading="lazy"></div>
-            <div class="corps"><time datetime="2026-06-02">2 juin 2026</time><h3>Les signes du diabète à surveiller</h3><p>Le diabète est une maladie chronique qui touche des millions de personnes, et beaucoup vivent avec sans le savoir. Apprenez à reconnaître les signes.</p></div>
+            <div class="corps"><time datetime="2026-06-02">2 juin 2026</time><h3><a class="lien-titre" href="article.html?id=diabete">Les signes du diabète à surveiller</a></h3><p>Le diabète est une maladie chronique qui touche des millions de personnes, et beaucoup vivent avec sans le savoir. Apprenez à reconnaître les signes.</p></div>
           </article>
           <article class="carte actu">
             <div class="visuel"><img src="assets/img/actualites/paludisme.png" alt="" loading="lazy"></div>
-            <div class="corps"><time datetime="2026-06-02">2 juin 2026</time><h3>Comment prévenir le paludisme ?</h3><p>Le paludisme reste l'une des maladies les plus fréquentes en Afrique. Nos conseils pour protéger toute votre famille.</p></div>
+            <div class="corps"><time datetime="2026-06-02">2 juin 2026</time><h3><a class="lien-titre" href="article.html?id=paludisme">Comment prévenir le paludisme ?</a></h3><p>Le paludisme reste l'une des maladies les plus fréquentes en Afrique. Nos conseils pour protéger toute votre famille.</p></div>
           </article>
           <article class="carte" style="display:flex;flex-direction:column;justify-content:center;background:var(--vert-800);border:0">
             <h3 style="color:#fff">Une question sur votre santé ?</h3>
