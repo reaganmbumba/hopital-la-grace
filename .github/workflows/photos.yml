@@ -1,0 +1,38 @@
+name: Recuperer les photos de l'ancien site
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/photos.yml"]
+permissions:
+  contents: write
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Telecharger
+        run: |
+          B=https://chlagrace-fogra.com
+          mkdir -p assets/img/orig /tmp/pages
+          pages="/ /about /services /actualites /contact /rendezvous"
+          for i in $(seq 1 15); do pages="$pages /service.php?id=$i /actualite.php?id=$i"; done
+          n=0
+          for p in $pages; do curl -sL -m 30 -A "Mozilla/5.0" "$B$p" -o /tmp/pages/$n.html || true; n=$((n+1)); sleep 0.5; done
+          cat /tmp/pages/*.html | grep -oE '(https://chlagrace-fogra\.com)?/?(images|uploads)/[^"'"'"' )>?]+\.(png|jpe?g|webp|gif|svg)' \
+            | sed -E 's#^https://chlagrace-fogra\.com##; s#^([^/])#/\1#' > /tmp/liste.txt || true
+          for x in 9633 9637 9647 9676 9681 9682 9687 9697 9710 9733 9750 9756 9770 9771 9772 9774 9775 9777 9778 9779; do
+            echo "/images/galerie/0TL_$x.jpg.1440.webp" >> /tmp/liste.txt; done
+          sort -u /tmp/liste.txt > assets/img/orig/liste.txt
+          while read -r u; do
+            f="assets/img/orig${u}"; mkdir -p "$(dirname "$f")"
+            curl -sfL -m 60 -A "Mozilla/5.0" "$B$u" -o "$f" || { echo "ECHEC $u"; rm -f "$f"; }
+            sleep 0.3
+          done < assets/img/orig/liste.txt
+          echo "Fichiers : $(find assets/img/orig -type f | wc -l)"; du -sh assets/img/orig
+      - name: Enregistrer
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add assets/img/orig
+          git commit -m "Photos recuperees depuis chlagrace-fogra.com" || echo "rien a enregistrer"
+          git push
