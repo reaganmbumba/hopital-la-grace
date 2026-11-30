@@ -463,3 +463,11 @@ a.lien-carte { text-decoration: none; color: inherit; }
   .detail-cote { position: static; }
 }
 @media (max-width: 640px) { .bloc-detail .liste-coche { grid-template-columns: 1fr; } }
+
+/* Photo d'ambiance dans les en-têtes de pages */
+.heros-page .fond { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .22; mix-blend-mode: luminosity; }
+.heros-page .conteneur { z-index: 2; }
+.heros-page::before, .heros-page::after { z-index: 1; }
+.heros-page { background: linear-gradient(100deg, var(--vert-900) 35%, rgba(11,59,46,.85)), var(--vert-900); }
+.galerie { grid-template-columns: repeat(4, 1fr); }
+.galerie figure:nth-child(1) { grid-column: span 2; grid-row: span 2; }

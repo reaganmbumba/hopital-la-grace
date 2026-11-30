@@ -5,7 +5,7 @@ window.SERVICES = [
     ["Équipements", ["Trois lits électriques équipés de moniteurs", "Un saturomètre", "Une trousse d'urgence", "Un oxymat", "Un appareil d'ECG"]],
     ["L'équipe", "Deux infirmiers et un médecin superviseur, avec une équipe d'urgentistes, d'infirmiers et d'assistants dédiés 24h/24."],
     ["Ambulance", "Une ambulance aménagée pour les patients alités, équipée de matériel de premiers secours et de surveillance."]
-  ], nom: "Urgences 24h/24", ico: "ambulance", img: "assets/img/services/urgences.png", texte: "Un service d'urgence ouvert jour et nuit, 7 jours sur 7, avec une équipe spécialisée pour une prise en charge rapide." },
+  ], nom: "Urgences 24h/24", ico: "ambulance", img: "assets/img/services/urgences.webp", texte: "Un service d'urgence ouvert jour et nuit, 7 jours sur 7, avec une équipe spécialisée pour une prise en charge rapide." },
   { id: "maternite", details: [
     ["Nos prestations", ["Suivi de grossesse", "Cours de préparation à l'accouchement", "Accouchements physiologiques", "Soins post-partum"]]
   ], nom: "Maternité", ico: "bebe", texte: "Un accompagnement personnalisé de la grossesse à l'accouchement, dans des chambres confortables." },
@@ -14,14 +14,14 @@ window.SERVICES = [
     ["Nos prestations", ["Consultations", "Hospitalisations", "Soins spécialisés"]],
     ["L'équipe", "Une équipe pluridisciplinaire attentive aux besoins des plus jeunes et de leurs parents."]
   ], nom: "Pédiatrie", ico: "enfant", texte: "Des soins adaptés aux enfants, avec un équipement pensé pour les plus petits." },
-  { id: "chirurgie", details: [
+  { id: "chirurgie", img: "assets/img/galerie/9676.webp", details: [
     ["Spécialités", ["Chirurgie générale", "Chirurgie orthopédique", "Chirurgie viscérale", "Chirurgie ambulatoire"]],
     ["Infrastructures", "Des blocs opératoires modernes."]
   ], nom: "Chirurgie", ico: "bistouri", texte: "Chirurgie générale et spécialisée réalisée dans des blocs opératoires modernes." },
   { id: "cardiologie", details: [
     ["Nos prestations", ["Consultations spécialisées", "Échocardiographie", "Holter", "Épreuve d'effort", "Interventions chirurgicales cardiaques"]],
     ["Notre approche", "Toutes les pathologies cardiovasculaires sont prises en charge, avec une approche personnalisée pour chaque patient."]
-  ], nom: "Cardiologie", ico: "coeur", img: "assets/img/services/cardiologie.jpg", texte: "Diagnostic et traitement des maladies du cœur avec des outils actuels." },
+  ], nom: "Cardiologie", ico: "coeur", img: "assets/img/services/cardiologie.webp", texte: "Diagnostic et traitement des maladies du cœur avec des outils actuels." },
   { id: "laboratoire", details: [
     ["Analyses proposées", ["Biochimie", "Hématologie", "Microbiologie", "Sérologie"]],
     ["Rapidité", "Des résultats rapides grâce à des équipements automatisés."]
@@ -32,25 +32,25 @@ window.SERVICES = [
   ], nom: "Radiologie", ico: "radio", texte: "Imagerie médicale réalisée avec des équipements de dernière génération." },
   { id: "ophtalmologie", details: [
     ["Nos prestations", ["Consultations", "Examens de la vue", "Traitements médicaux des pathologies oculaires", "Traitements chirurgicaux"]]
-  ], nom: "Ophtalmologie", ico: "oeil", img: "assets/img/services/ophtalmologie.jpg", texte: "Consultations et soins complets pour la santé de vos yeux." },
+  ], nom: "Ophtalmologie", ico: "oeil", img: "assets/img/services/ophtalmologie.webp", texte: "Consultations et soins complets pour la santé de vos yeux." },
   { id: "hospitalisation", details: [
     ["Le service", "Admission officielle du patient pour un séjour avec traitement et suivi attentif."],
     ["L'équipe", "Un infirmier chef, un adjoint et quatre infirmiers, sous la supervision d'un médecin."],
     ["Les chambres", ["Neuf chambres avec sanitaires intégrés", "Trois lits par chambre", "Une armoire par chambre pour les affaires des patients", "Un chariot mobile pour les soins", "Une salle de cinq lits pour l'observation"]]
-  ], nom: "Hospitalisation", ico: "lit", img: "assets/img/services/hospitalisation.png", texte: "Admission, soins et suivi attentif des patients hospitalisés." },
+  ], nom: "Hospitalisation", ico: "lit", img: "assets/img/services/hospitalisation.webp", texte: "Admission, soins et suivi attentif des patients hospitalisés." },
   { id: "observation", details: [
     ["À quoi sert l'observation ?", "Surveiller un patient quelques heures, souvent moins de 24 h, sans admission complète, pour confirmer ou écarter un diagnostic ou voir comment la situation évolue (malaise, douleur thoracique, réaction allergique…)."],
     ["Où et combien de temps ?", "En salle d'urgence ou dans une unité dédiée. Le patient peut sortir rapidement si son état est stable."]
-  ], nom: "Observation", ico: "observation", img: "assets/img/services/observation.jpg", texte: "Surveillance de quelques heures (souvent moins de 24 h) sans hospitalisation complète." },
+  ], nom: "Observation", ico: "observation", img: "assets/img/services/observation.webp", texte: "Surveillance de quelques heures (souvent moins de 24 h) sans hospitalisation complète." },
   { id: "reception", details: [
     ["Notre rôle", "Recevoir, orienter, informer et enregistrer les patients et visiteurs, sur le plan administratif comme médical."],
     ["Un premier soin", "La réception coordonne les échanges entre patients, familles et services médicaux : à La Grâce, l'accueil est considéré comme un premier soin."]
-  ], nom: "Réception", ico: "accueil", img: "assets/img/services/reception.jpg", texte: "L'accueil à l'entrée du centre oriente patients et visiteurs dès leur arrivée." },
+  ], nom: "Réception", ico: "accueil", img: "assets/img/services/reception.webp", texte: "L'accueil à l'entrée du centre oriente patients et visiteurs dès leur arrivée." },
   { id: "administration", details: [
     ["Administration (ARH)", "Supervise la gestion globale, la qualité des soins et la pérennité financière ; coordonne les volets administratif, économique, logistique, financier et ressources humaines."],
     ["Gestion des ressources humaines", ["Recrutement", "Formation et intégration", "Gestion des carrières", "Bien-être et relations sociales"]],
     ["Secrétariat", ["Agenda de l'administration et rendez-vous", "Courrier entrant et sortant", "Comptes rendus de réunions", "Archivage"]]
-  ], nom: "Administration & RH", ico: "dossier", img: "assets/img/services/administration.jpg", texte: "Supervise la gestion globale du centre et de son personnel." }
+  ], nom: "Administration & RH", ico: "dossier", img: "assets/img/services/administration.webp", texte: "Supervise la gestion globale du centre et de son personnel." }
 ];
 
 window.carteService = (s) => `

@@ -21,5 +21,5 @@ Si `supabaseUrl` est vide dans js/config.js, tout fonctionne dans le navigateur 
 4. Héberger le dossier sur Vercel, Netlify ou tout hébergeur statique.
 
 ## Photos
-Les photos sont lues depuis `assets/img/` ; si un fichier manque, le site charge la photo depuis
+Les photos de l'ancien site sont dans `assets/img/` (récupérées par l'action GitHub « Recuperer les photos », relançable à la main). Si un fichier manque, le site charge la photo depuis
 l'ancien site chlagrace-fogra.com (voir la table dans `js/config.js`).

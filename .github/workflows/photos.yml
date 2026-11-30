@@ -1,8 +1,6 @@
 name: Recuperer les photos de l'ancien site
 on:
   workflow_dispatch:
-  push:
-    paths: [".github/workflows/photos.yml"]
 permissions:
   contents: write
 jobs:
