@@ -2,8 +2,8 @@
 // Laisser supabaseUrl vide = mode démonstration (les données restent dans le navigateur).
 // Une fois le projet Supabase créé, coller ici l'URL et la clé publique (anon / publishable).
 window.CONFIG = {
-  supabaseUrl: "",
-  supabaseKey: "",
+  supabaseUrl: "https://anawpwprqvzxgzcpqqwu.supabase.co",
+  supabaseKey: "sb_publishable_hnpwDEfVVCC0BhYkxOgdwQ_E745c7rK",
   hopital: {
     nom: "Centre Hospitalier La Grâce",
     sigle: "FOGRA",

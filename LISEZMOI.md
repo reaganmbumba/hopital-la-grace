@@ -10,7 +10,7 @@ Site statique (HTML/CSS/JS, sans compilation) + Supabase pour les candidatures.
 - admin.html : espace RH (offres, candidatures + statuts + message au candidat, rendez-vous)
 
 ## Mode démonstration
-Sans configuration, tout fonctionne dans le navigateur (offres d'EXEMPLE, mot de passe admin « demo »).
+Si `supabaseUrl` est vide dans js/config.js, tout fonctionne dans le navigateur (offres d'EXEMPLE, mot de passe admin « demo »). Le site est branché sur le projet Supabase « reaganmbumba's Project » (tables préfixées hg_, dossier hg-cv).
 
 ## Mise en ligne
 1. Créer un projet Supabase, exécuter `supabase/schema.sql` dans l'éditeur SQL.

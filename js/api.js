@@ -19,7 +19,7 @@
     return {
       mode: "supabase",
       async listerOffres({ toutes = false } = {}) {
-        let q = sb.from("offres").select("*").order("created_at", { ascending: false });
+        let q = sb.from("hg_offres").select("*").order("created_at", { ascending: false });
         if (!toutes) q = q.eq("publiee", true);
         const data = ok(await q);
         if (toutes) return data;
@@ -28,50 +28,50 @@
       },
       async enregistrerOffre(o) {
         const champs = { titre: o.titre, service: o.service, type_contrat: o.type_contrat, lieu: o.lieu, description: o.description, profil: o.profil, date_limite: o.date_limite || null, publiee: !!o.publiee };
-        if (o.id) return ok(await sb.from("offres").update(champs).eq("id", o.id).select().single());
-        return ok(await sb.from("offres").insert(champs).select().single());
+        if (o.id) return ok(await sb.from("hg_offres").update(champs).eq("id", o.id).select().single());
+        return ok(await sb.from("hg_offres").insert(champs).select().single());
       },
-      async supprimerOffre(id) { ok(await sb.from("offres").delete().eq("id", id)); },
+      async supprimerOffre(id) { ok(await sb.from("hg_offres").delete().eq("id", id)); },
       async deposerCandidature(d, fichier) {
         verifierCV(fichier);
         const nomPropre = fichier.name.normalize("NFD").replace(/[^\w.-]+/g, "_").slice(-80);
         const chemin = `${crypto.randomUUID()}/${nomPropre}`;
-        ok(await sb.storage.from("cv").upload(chemin, fichier, { contentType: fichier.type || undefined, upsert: false }));
-        const ref = ok(await sb.rpc("deposer_candidature", {
+        ok(await sb.storage.from("hg-cv").upload(chemin, fichier, { contentType: fichier.type || undefined, upsert: false }));
+        const ref = ok(await sb.rpc("hg_deposer_candidature", {
           p_offre_id: d.offre_id || null, p_nom: d.nom, p_prenom: d.prenom, p_email: d.email,
           p_telephone: d.telephone, p_poste_souhaite: d.poste_souhaite || null, p_message: d.message || null, p_cv_path: chemin
         }));
         return { reference: ref };
       },
       async suivreCandidature(reference, email) {
-        const data = ok(await sb.rpc("suivre_candidature", { p_reference: reference.trim().toUpperCase(), p_email: email.trim().toLowerCase() }));
+        const data = ok(await sb.rpc("hg_suivre_candidature", { p_reference: reference.trim().toUpperCase(), p_email: email.trim().toLowerCase() }));
         return data;
       },
       async listerCandidatures() {
-        return ok(await sb.from("candidatures").select("*, offres(titre), statut_historique(statut, message, created_at)").order("created_at", { ascending: false }));
+        return ok(await sb.from("hg_candidatures").select("*, offres:hg_offres(titre), statut_historique:hg_statut_historique(statut, message, created_at)").order("created_at", { ascending: false }));
       },
       async changerStatut(id, statut, message) {
-        ok(await sb.rpc("changer_statut", { p_id: id, p_statut: statut, p_message: message || null }));
+        ok(await sb.rpc("hg_changer_statut", { p_id: id, p_statut: statut, p_message: message || null }));
       },
       async lienCV(chemin) {
-        const data = ok(await sb.storage.from("cv").createSignedUrl(chemin, 600));
+        const data = ok(await sb.storage.from("hg-cv").createSignedUrl(chemin, 600));
         return data.signedUrl;
       },
       async envoyerRdv(d) {
-        ok(await sb.from("rendez_vous").insert({ nom: d.nom, telephone: d.telephone, email: d.email || null, service: d.service, date_souhaitee: d.date_souhaitee || null, motif: d.motif || null }));
+        ok(await sb.from("hg_rendez_vous").insert({ nom: d.nom, telephone: d.telephone, email: d.email || null, service: d.service, date_souhaitee: d.date_souhaitee || null, motif: d.motif || null }));
       },
-      async listerRdv() { return ok(await sb.from("rendez_vous").select("*").order("created_at", { ascending: false })); },
-      async marquerRdv(id, traite) { ok(await sb.from("rendez_vous").update({ traite }).eq("id", id)); },
+      async listerRdv() { return ok(await sb.from("hg_rendez_vous").select("*").order("created_at", { ascending: false })); },
+      async marquerRdv(id, traite) { ok(await sb.from("hg_rendez_vous").update({ traite }).eq("id", id)); },
       async connexion(email, mdp) {
         ok(await sb.auth.signInWithPassword({ email, password: mdp }));
-        const estAdmin = ok(await sb.rpc("est_admin"));
+        const estAdmin = ok(await sb.rpc("hg_est_admin"));
         if (!estAdmin) { await sb.auth.signOut(); throw new Error("Ce compte n'a pas les droits d'administration."); }
       },
       async deconnexion() { await sb.auth.signOut(); },
       async session() {
         const { data } = await sb.auth.getSession();
         if (!data.session) return null;
-        const { data: estAdmin } = await sb.rpc("est_admin");
+        const { data: estAdmin } = await sb.rpc("hg_est_admin");
         return estAdmin ? data.session.user : null;
       }
     };
