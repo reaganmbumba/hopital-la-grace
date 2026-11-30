@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carrières — Centre Hospitalier La Grâce</title>
+  <meta name="description" content="Offres d'emploi du Centre Hospitalier La Grâce à Muanda. Postulez en ligne et suivez votre candidature.">
+  <meta name="theme-color" content="#0b3b2e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+</head>
+<body data-page="carrieres">
+  <div id="entete"></div>
+  <main>
+    <section class="heros-page">
+      <div class="conteneur">
+        <div class="fil"><a href="index.html">Accueil</a> / Carrières</div>
+        <h1>Travailler à La Grâce</h1>
+        <p>Rejoignez une équipe engagée au service de la santé de Muanda. Postulez en ligne en quelques minutes, puis suivez votre dossier avec votre numéro de candidature.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="conteneur">
+        <div class="barre-outils" style="margin-bottom:20px">
+          <h2 style="margin:0">Offres ouvertes <span id="nb-offres" class="etiquette" style="vertical-align:middle"></span></h2>
+          <a class="btn btn-contour btn-petit" href="suivi.html"><i data-ico="recherche"></i> Suivre ma candidature</a>
+        </div>
+        <div class="filtres">
+          <label class="sr-only" for="q">Rechercher</label>
+          <input id="q" type="search" placeholder="Rechercher un poste…">
+          <label class="sr-only" for="f-service">Service</label>
+          <select id="f-service"><option value="">Tous les services</option></select>
+          <label class="sr-only" for="f-contrat">Contrat</label>
+          <select id="f-contrat"><option value="">Tous les contrats</option></select>
+        </div>
+        <div class="grille-3" id="offres"></div>
+      </div>
+    </section>
+
+    <section class="section gris" id="candidature-spontanee">
+      <div class="conteneur grille-2">
+        <div>
+          <span class="surtitre">Pas d'offre pour vous ?</span>
+          <h2>Candidature spontanée</h2>
+          <p>Envoyez-nous votre CV : le service des Ressources humaines l'étudiera et vous contactera si un poste correspond à votre profil.</p>
+          <button class="btn btn-primaire" data-postuler=""><i data-ico="upload"></i> Envoyer mon CV</button>
+        </div>
+        <div class="etapes" style="grid-template-columns:1fr 1fr">
+          <div class="etape"><h3>Postulez</h3><p>Remplissez le formulaire et joignez votre CV.</p></div>
+          <div class="etape"><h3>Notez</h3><p>votre numéro de dossier (ex. LG-26-A1B2C3).</p></div>
+          <div class="etape"><h3>Suivez</h3><p>votre dossier avec ce numéro et votre e-mail.</p></div>
+          <div class="etape"><h3>Soyez informé(e)</h3><p>de chaque étape : examen, entretien, décision.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Détail d'une offre -->
+  <div class="modale" id="modale-offre" role="dialog" aria-modal="true" aria-labelledby="mo-titre">
+    <div class="boite">
+      <div class="haut"><h2 id="mo-titre"></h2><button class="fermer" data-fermer aria-label="Fermer">×</button></div>
+      <div class="contenu detail-offre" id="mo-corps"></div>
+    </div>
+  </div>
+
+  <!-- Formulaire de candidature -->
+  <div class="modale" id="modale-postuler" role="dialog" aria-modal="true" aria-labelledby="mp-titre">
+    <div class="boite">
+      <div class="haut">
+        <div><span class="surtitre" id="mp-sur">Candidature</span><h2 id="mp-titre"></h2></div>
+        <button class="fermer" data-fermer aria-label="Fermer">×</button>
+      </div>
+      <div class="contenu">
+        <form class="form" id="form-cand" novalidate>
+          <input type="hidden" name="offre_id">
+          <div class="ligne-2">
+            <div class="champ"><label for="c-nom">Nom <span class="req">*</span></label><input id="c-nom" name="nom" required autocomplete="family-name" maxlength="120"></div>
+            <div class="champ"><label for="c-prenom">Prénom <span class="req">*</span></label><input id="c-prenom" name="prenom" required autocomplete="given-name" maxlength="120"></div>
+          </div>
+          <div class="ligne-2">
+            <div class="champ"><label for="c-email">E-mail <span class="req">*</span></label><input id="c-email" name="email" type="email" required autocomplete="email"><div class="aide">Il servira à suivre votre dossier.</div></div>
+            <div class="champ"><label for="c-tel">Téléphone <span class="req">*</span></label><input id="c-tel" name="telephone" type="tel" required autocomplete="tel" placeholder="+243 …"></div>
+          </div>
+          <div class="champ" id="champ-poste"><label for="c-poste">Poste souhaité <span class="req">*</span></label><input id="c-poste" name="poste_souhaite" maxlength="150" placeholder="Ex. infirmier(ère), comptable…"></div>
+          <div class="champ">
+            <span style="display:block;font-weight:600;font-size:.9rem;color:var(--encre);margin-bottom:6px">CV <span class="req">*</span></span>
+            <label class="depot" id="depot">
+              <input type="file" name="cv" id="c-cv" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+              <i data-ico="upload" class="icone"></i> <strong>Choisir un fichier</strong> ou le glisser ici
+              <div class="aide">PDF ou Word, 5 Mo maximum</div>
+              <div class="nom-fichier" id="nom-cv"></div>
+            </label>
+          </div>
+          <div class="champ"><label for="c-msg">Lettre de motivation / message</label><textarea id="c-msg" name="message" maxlength="4000" placeholder="Présentez-vous en quelques lignes…"></textarea></div>
+          <label class="case"><input type="checkbox" required> J'accepte que le Centre Hospitalier La Grâce conserve mes données pour traiter ma candidature.</label>
+          <div class="message erreur" id="cand-msg" hidden></div>
+          <button class="btn btn-primaire" type="submit">Envoyer ma candidature</button>
+        </form>
+        <div class="recu" id="recu" hidden>
+          <div class="ico-rond" style="margin:0 auto 12px"><i data-ico="dossier"></i></div>
+          <h3>Candidature bien reçue, merci !</h3>
+          <p>Votre numéro de dossier :</p>
+          <div class="ref" id="recu-ref"></div>
+          <p style="color:var(--gris);font-size:.93rem">Notez-le ou faites une capture d'écran. Avec ce numéro et votre e-mail, vous pouvez suivre votre candidature à tout moment.</p>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+            <a class="btn btn-primaire" id="recu-suivi" href="suivi.html">Suivre mon dossier</a>
+            <button class="btn btn-contour" id="recu-copier" type="button">Copier le numéro</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pied"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    let OFFRES = [];
+    const $ = (s) => document.querySelector(s);
+    const ouvrir = (id) => { document.getElementById(id).classList.add("ouverte"); document.body.style.overflow = "hidden"; };
+    const fermer = (el) => { el.classList.remove("ouverte"); document.body.style.overflow = ""; };
+    document.querySelectorAll(".modale").forEach((m) => {
+      m.addEventListener("click", (e) => { if (e.target === m || e.target.closest("[data-fermer]")) fermer(m); });
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll(".modale.ouverte").forEach(fermer); });
+
+    function carte(o) {
+      const limite = o.date_limite ? `Date limite : ${dateFr(o.date_limite)}` : "Candidatures ouvertes";
+      return `<article class="carte offre">
+        <div class="tete"><h3>${echapper(o.titre)}</h3></div>
+        <div class="etiquettes">
+          ${o.service ? `<span class="etiquette">${echapper(o.service)}</span>` : ""}
+          ${o.type_contrat ? `<span class="etiquette or">${echapper(o.type_contrat)}</span>` : ""}
+          ${o.lieu ? `<span class="etiquette" style="background:#fff">${icone("lieu")} ${echapper(o.lieu)}</span>` : ""}
+        </div>
+        <p>${echapper((o.description || "").slice(0, 140))}${(o.description || "").length > 140 ? "…" : ""}</p>
+        <div class="pied"><small>${limite}</small>
+          <span style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-contour btn-petit" data-detail="${o.id}">Détails</button>
+            <button class="btn btn-primaire btn-petit" data-postuler="${o.id}">Postuler</button>
+          </span></div>
+      </article>`;
+    }
+
+    function afficher() {
+      const q = $("#q").value.trim().toLowerCase(), s = $("#f-service").value, c = $("#f-contrat").value;
+      const liste = OFFRES.filter((o) => (!q || (o.titre + " " + (o.service || "") + " " + (o.description || "")).toLowerCase().includes(q)) && (!s || o.service === s) && (!c || o.type_contrat === c));
+      $("#nb-offres").textContent = OFFRES.length;
+      $("#offres").innerHTML = liste.length ? liste.map(carte).join("") :
+        `<div class="vide" style="grid-column:1/-1">${OFFRES.length ? "Aucune offre ne correspond à votre recherche." : "Aucune offre n'est ouverte pour le moment. Vous pouvez envoyer une candidature spontanée."}</div>`;
+    }
+
+    async function charger() {
+      $("#offres").innerHTML = '<div class="vide" style="grid-column:1/-1">Chargement des offres…</div>';
+      try { OFFRES = await API.listerOffres(); }
+      catch (e) { $("#offres").innerHTML = `<div class="vide" style="grid-column:1/-1">Impossible de charger les offres pour le moment.</div>`; return; }
+      const uniq = (k) => [...new Set(OFFRES.map((o) => o[k]).filter(Boolean))].sort();
+      $("#f-service").innerHTML = '<option value="">Tous les services</option>' + uniq("service").map((v) => `<option>${echapper(v)}</option>`).join("");
+      $("#f-contrat").innerHTML = '<option value="">Tous les contrats</option>' + uniq("type_contrat").map((v) => `<option>${echapper(v)}</option>`).join("");
+      afficher();
+      const id = new URLSearchParams(location.search).get("offre");
+      if (id && OFFRES.some((o) => o.id === id)) detail(id);
+    }
+    ["#q", "#f-service", "#f-contrat"].forEach((s) => $(s).addEventListener("input", afficher));
+
+    function detail(id) {
+      const o = OFFRES.find((x) => x.id === id);
+      $("#mo-titre").textContent = o.titre;
+      $("#mo-corps").innerHTML = `
+        <div class="etiquettes">${[o.service, o.type_contrat, o.lieu].filter(Boolean).map((v) => `<span class="etiquette">${echapper(v)}</span>`).join("")}
+          ${o.date_limite ? `<span class="etiquette rouge">Date limite : ${dateFr(o.date_limite)}</span>` : ""}</div>
+        <h4>Description du poste</h4><div class="texte">${echapper(o.description || "—")}</div>
+        ${o.profil ? `<h4>Profil recherché</h4><div class="texte">${echapper(o.profil)}</div>` : ""}
+        <div style="margin-top:24px"><button class="btn btn-primaire" data-postuler="${o.id}">Postuler à cette offre</button></div>`;
+      ouvrir("modale-offre");
+    }
+
+    function postuler(id) {
+      const o = OFFRES.find((x) => x.id === id);
+      const f = $("#form-cand");
+      f.reset(); f.hidden = false; $("#recu").hidden = true; $("#cand-msg").hidden = true; $("#nom-cv").textContent = "";
+      f.offre_id.value = o ? o.id : "";
+      $("#mp-sur").textContent = o ? "Postuler à l'offre" : "Candidature spontanée";
+      $("#mp-titre").textContent = o ? o.titre : "Envoyer mon CV";
+      $("#champ-poste").hidden = !!o; $("#c-poste").required = !o;
+      document.querySelectorAll(".modale.ouverte").forEach((m) => m.classList.remove("ouverte"));
+      ouvrir("modale-postuler");
+    }
+
+    document.addEventListener("click", (e) => {
+      const d = e.target.closest("[data-detail]"); if (d) return detail(d.dataset.detail);
+      const p = e.target.closest("[data-postuler]"); if (p) return postuler(p.dataset.postuler);
+    });
+
+    // Dépôt du CV (clic ou glisser-déposer)
+    const depot = $("#depot"), champCV = $("#c-cv");
+    champCV.addEventListener("change", () => { $("#nom-cv").textContent = champCV.files[0] ? "📄 " + champCV.files[0].name : ""; });
+    ["dragenter", "dragover"].forEach((t) => depot.addEventListener(t, (e) => { e.preventDefault(); depot.classList.add("survol"); }));
+    ["dragleave", "drop"].forEach((t) => depot.addEventListener(t, (e) => { e.preventDefault(); depot.classList.remove("survol"); }));
+    depot.addEventListener("drop", (e) => { if (e.dataTransfer.files[0]) { champCV.files = e.dataTransfer.files; champCV.dispatchEvent(new Event("change")); } });
+
+    $("#form-cand").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const f = e.target, msg = $("#cand-msg");
+      msg.hidden = true;
+      if (!f.checkValidity()) { msg.textContent = "Merci de remplir tous les champs obligatoires et d'accepter la conservation des données."; msg.hidden = false; return; }
+      const btn = f.querySelector('button[type="submit"]'); btn.disabled = true; btn.textContent = "Envoi en cours…";
+      try {
+        const donnees = Object.fromEntries(new FormData(f)); delete donnees.cv;
+        const { reference } = await API.deposerCandidature(donnees, champCV.files[0]);
+        f.hidden = true; $("#recu").hidden = false;
+        $("#recu-ref").textContent = reference;
+        $("#recu-suivi").href = `suivi.html?ref=${encodeURIComponent(reference)}&email=${encodeURIComponent(donnees.email)}`;
+      } catch (err) {
+        msg.textContent = err.message; msg.hidden = false;
+      }
+      btn.disabled = false; btn.textContent = "Envoyer ma candidature";
+    });
+    $("#recu-copier").addEventListener("click", async (e) => {
+      try { await navigator.clipboard.writeText($("#recu-ref").textContent); e.target.textContent = "Numéro copié ✓"; } catch { e.target.textContent = "Copie impossible"; }
+    });
+
+    charger();
+  </script>
+</body>
+</html>

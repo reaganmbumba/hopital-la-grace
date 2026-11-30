@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact et rendez-vous — Centre Hospitalier La Grâce</title>
+  <meta name="description" content="Contactez le Centre Hospitalier La Grâce à Muanda ou demandez un rendez-vous en ligne. Urgences : +243 89 83 70 663.">
+  <meta name="theme-color" content="#0b3b2e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+</head>
+<body data-page="contact">
+  <div id="entete"></div>
+  <main>
+    <section class="heros-page">
+      <div class="conteneur">
+        <div class="fil"><a href="index.html">Accueil</a> / Contact</div>
+        <h1>Contact et rendez-vous</h1>
+        <p>Nous sommes joignables jour et nuit. En cas d'urgence, appelez directement le service des urgences.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="conteneur grille-2" style="align-items:start">
+        <div>
+          <div class="info-contact">
+            <div class="item"><div class="ico-rond rouge"><i data-ico="ambulance"></i></div><div><strong>Urgences 24h/24 · 7j/7</strong><a href="tel:+243898370663">+243 89 83 70 663</a></div></div>
+            <div class="item"><div class="ico-rond"><i data-ico="tel"></i></div><div><strong>Standard</strong><a href="tel:+243990863995">+243 99 08 63 995</a></div></div>
+            <div class="item"><div class="ico-rond"><i data-ico="mail"></i></div><div><strong>E-mail</strong><a href="mailto:lagrace.pservice@live.fr">lagrace.pservice@live.fr</a></div></div>
+            <div class="item"><div class="ico-rond"><i data-ico="lieu"></i></div><div><strong>Adresse</strong>Av. Apeniella n°586, Quartier Océan<br>Ville de Muanda, Kongo Central, RDC</div></div>
+            <div class="item"><div class="ico-rond"><i data-ico="horloge"></i></div><div><strong>Horaires</strong>Lundi à dimanche, matin, soir et nuit</div></div>
+          </div>
+          <div class="carte-map" style="margin-top:18px">
+            <iframe title="Carte : Muanda" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=12.30%2C-5.97%2C12.40%2C-5.90&amp;layer=mapnik"></iframe>
+          </div>
+        </div>
+
+        <div class="carte" id="rendez-vous" style="padding:30px">
+          <span class="surtitre">En ligne</span>
+          <h2 style="font-size:1.6rem">Demander un rendez-vous</h2>
+          <p style="color:var(--gris)">L'heure choisie est une préférence : notre secrétariat vous rappelle pour confirmer.</p>
+          <form class="form" id="form-rdv" novalidate>
+            <div class="champ"><label for="r-nom">Nom complet <span class="req">*</span></label><input id="r-nom" name="nom" required autocomplete="name"></div>
+            <div class="ligne-2">
+              <div class="champ"><label for="r-tel">Téléphone <span class="req">*</span></label><input id="r-tel" name="telephone" type="tel" required autocomplete="tel" placeholder="+243 …"></div>
+              <div class="champ"><label for="r-mail">E-mail</label><input id="r-mail" name="email" type="email" autocomplete="email"></div>
+            </div>
+            <div class="ligne-2">
+              <div class="champ"><label for="r-service">Service <span class="req">*</span></label><select id="r-service" name="service" required></select></div>
+              <div class="champ"><label for="r-date">Date souhaitée</label><input id="r-date" name="date_souhaitee" type="date"></div>
+            </div>
+            <div class="champ"><label for="r-motif">Motif (facultatif)</label><textarea id="r-motif" name="motif" maxlength="2000"></textarea></div>
+            <label class="case"><input type="checkbox" required id="r-ok"> J'accepte que mes informations soient utilisées pour traiter ma demande.</label>
+            <div class="message" id="rdv-msg" hidden></div>
+            <button class="btn btn-primaire" type="submit">Envoyer ma demande</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="pied"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/donnees.js"></script>
+  <script>
+    const sel = document.getElementById("r-service");
+    sel.innerHTML = '<option value="">Choisir…</option>' + SERVICES.filter((s) => !["reception", "administration"].includes(s.id))
+      .map((s) => `<option>${s.nom}</option>`).join("") + "<option>Consultation générale</option>";
+    document.getElementById("r-date").min = new Date().toISOString().slice(0, 10);
+
+    const f = document.getElementById("form-rdv"), msg = document.getElementById("rdv-msg");
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      msg.hidden = true;
+      if (!f.checkValidity()) { msg.className = "message erreur"; msg.textContent = "Merci de remplir les champs obligatoires."; msg.hidden = false; return; }
+      const btn = f.querySelector("button"); btn.disabled = true; btn.textContent = "Envoi…";
+      try {
+        await API.envoyerRdv(Object.fromEntries(new FormData(f)));
+        f.reset();
+        msg.className = "message ok"; msg.textContent = "Merci, votre demande est envoyée. Nous vous rappelons rapidement pour confirmer le rendez-vous.";
+      } catch (err) {
+        msg.className = "message erreur"; msg.textContent = "Envoi impossible : " + err.message + " Vous pouvez aussi appeler le +243 99 08 63 995.";
+      }
+      msg.hidden = false; btn.disabled = false; btn.textContent = "Envoyer ma demande";
+    });
+  </script>
+</body>
+</html>

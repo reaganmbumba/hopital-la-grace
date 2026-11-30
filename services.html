@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nos services — Centre Hospitalier La Grâce</title>
+  <meta name="description" content="Urgences 24h/24, maternité, pédiatrie, chirurgie, cardiologie, laboratoire, radiologie, ophtalmologie, hospitalisation au Centre Hospitalier La Grâce, Muanda.">
+  <meta name="theme-color" content="#0b3b2e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+</head>
+<body data-page="services">
+  <div id="entete"></div>
+  <main>
+    <section class="heros-page">
+      <div class="conteneur">
+        <div class="fil"><a href="index.html">Accueil</a> / Services</div>
+        <h1>Nos services</h1>
+        <p>12 services pour vous accueillir, vous soigner et vous accompagner, avec des urgences ouvertes 24h/24 et 7j/7.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="conteneur">
+        <div class="grille-3" id="liste-services"></div>
+      </div>
+    </section>
+    <section class="section" style="padding-top:0">
+      <div class="conteneur">
+        <div class="bloc-urgence" style="background:linear-gradient(120deg,var(--vert-700),var(--vert-900))">
+          <div><h2>Besoin d'une consultation ?</h2><p>Envoyez une demande de rendez-vous, notre équipe vous rappelle pour confirmer l'heure.</p></div>
+          <a class="btn btn-blanc" href="contact.html#rendez-vous"><i data-ico="calendrier"></i> Demander un rendez-vous</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="pied"></div>
+  <script src="js/layout.js"></script>
+  <script src="js/donnees.js"></script>
+  <script>document.getElementById("liste-services").innerHTML = SERVICES.map(carteService).join("");</script>
+</body>
+</html>

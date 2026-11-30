@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administration — Centre Hospitalier La Grâce</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b3b2e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+</head>
+<body class="admin-body">
+  <div id="bandeau-demo"></div>
+  <header class="admin-barre">
+    <div class="conteneur">
+      <a class="marque" href="index.html"><span class="logo">LG</span><span><strong>Administration</strong><span>C.H. La Grâce</span></span></a>
+      <div id="compte" style="display:flex;gap:10px;align-items:center"></div>
+    </div>
+  </header>
+
+  <main class="conteneur" style="padding-bottom:60px">
+    <!-- Connexion -->
+    <form class="carte form connexion" id="form-connexion" hidden>
+      <h2 style="font-size:1.5rem">Connexion</h2>
+      <p style="color:var(--gris);margin:0">Réservé au personnel autorisé.</p>
+      <div class="champ"><label for="a-email">E-mail</label><input id="a-email" type="email" required autocomplete="username"></div>
+      <div class="champ"><label for="a-mdp">Mot de passe</label><input id="a-mdp" type="password" required autocomplete="current-password"></div>
+      <div class="message erreur" id="co-msg" hidden></div>
+      <button class="btn btn-primaire" type="submit">Se connecter</button>
+    </form>
+
+    <!-- Tableau de bord -->
+    <div id="tableau" hidden>
+      <div class="kpis" id="kpis"></div>
+      <div class="onglets" role="tablist">
+        <button class="actif" data-onglet="candidatures">Candidatures <span class="compte" id="c-cand"></span></button>
+        <button data-onglet="offres">Offres d'emploi <span class="compte" id="c-offres"></span></button>
+        <button data-onglet="rdv">Rendez-vous <span class="compte" id="c-rdv"></span></button>
+      </div>
+
+      <section data-panneau="candidatures">
+        <div class="barre-outils">
+          <div class="gauche">
+            <input id="f-q" type="search" placeholder="Nom, e-mail ou n° de dossier">
+            <select id="f-statut"><option value="">Tous les statuts</option></select>
+            <select id="f-offre"><option value="">Toutes les offres</option></select>
+          </div>
+        </div>
+        <div class="tableau-wrap"><table class="tableau"><thead><tr><th>Dossier</th><th>Candidat</th><th>Poste</th><th>Reçue le</th><th>Statut</th></tr></thead><tbody id="t-cand"></tbody></table></div>
+      </section>
+
+      <section data-panneau="offres" hidden>
+        <div class="barre-outils"><span style="color:var(--gris)">Les offres publiées apparaissent sur la page Carrières jusqu'à leur date limite.</span>
+          <button class="btn btn-primaire" id="nouvelle-offre">+ Nouvelle offre</button></div>
+        <div class="tableau-wrap"><table class="tableau"><thead><tr><th>Titre</th><th>Service</th><th>Contrat</th><th>Date limite</th><th>Candidatures</th><th>État</th></tr></thead><tbody id="t-offres"></tbody></table></div>
+      </section>
+
+      <section data-panneau="rdv" hidden>
+        <div class="tableau-wrap"><table class="tableau"><thead><tr><th>Reçue le</th><th>Patient</th><th>Téléphone</th><th>Service</th><th>Date souhaitée</th><th>Motif</th><th>Traité</th></tr></thead><tbody id="t-rdv"></tbody></table></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Fiche candidature -->
+  <div class="modale" id="m-cand" role="dialog" aria-modal="true">
+    <div class="boite">
+      <div class="haut"><div><span class="surtitre" id="mc-ref"></span><h2 id="mc-nom"></h2></div><button class="fermer" data-fermer aria-label="Fermer">×</button></div>
+      <div class="contenu" id="mc-corps"></div>
+    </div>
+  </div>
+
+  <!-- Formulaire offre -->
+  <div class="modale" id="m-offre" role="dialog" aria-modal="true">
+    <div class="boite">
+      <div class="haut"><h2 id="mo-titre">Nouvelle offre</h2><button class="fermer" data-fermer aria-label="Fermer">×</button></div>
+      <div class="contenu">
+        <form class="form" id="form-offre" novalidate>
+          <input type="hidden" name="id">
+          <div class="champ"><label>Intitulé du poste <span class="req">*</span></label><input name="titre" required maxlength="150"></div>
+          <div class="ligne-2">
+            <div class="champ"><label>Service</label><input name="service" list="liste-services" maxlength="80"></div>
+            <div class="champ"><label>Type de contrat</label><select name="type_contrat"><option>CDI</option><option>CDD</option><option>Stage</option><option>Vacation</option><option>Bénévolat</option></select></div>
+          </div>
+          <div class="ligne-2">
+            <div class="champ"><label>Lieu</label><input name="lieu" value="Muanda" maxlength="80"></div>
+            <div class="champ"><label>Date limite</label><input name="date_limite" type="date"></div>
+          </div>
+          <div class="champ"><label>Description du poste <span class="req">*</span></label><textarea name="description" required rows="6"></textarea></div>
+          <div class="champ"><label>Profil recherché</label><textarea name="profil" rows="4"></textarea></div>
+          <label class="case"><input type="checkbox" name="publiee"> Publier sur le site</label>
+          <div class="message erreur" id="of-msg" hidden></div>
+          <div style="display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap">
+            <button class="btn btn-contour" type="button" id="suppr-offre" style="border-color:var(--rouge);color:var(--rouge)">Supprimer</button>
+            <button class="btn btn-primaire" type="submit">Enregistrer</button>
+          </div>
+        </form>
+        <datalist id="liste-services"></datalist>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/donnees.js"></script>
+  <script>
+    const $ = (s) => document.querySelector(s);
+    let CAND = [], OFFRES = [], RDV = [];
+
+    if (API.mode === "demo") $("#bandeau-demo").innerHTML = '<div class="demo">Mode démonstration : les données restent dans ce navigateur. Connexion avec n\'importe quel e-mail et le mot de passe « demo ».</div>';
+    $("#liste-services").innerHTML = SERVICES.map((s) => `<option value="${s.nom}">`).join("");
+    $("#f-statut").innerHTML += Object.entries(STATUTS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+
+    const ouvrir = (id) => { document.getElementById(id).classList.add("ouverte"); document.body.style.overflow = "hidden"; };
+    const fermer = (m) => { m.classList.remove("ouverte"); document.body.style.overflow = ""; };
+    document.querySelectorAll(".modale").forEach((m) => m.addEventListener("click", (e) => { if (e.target === m || e.target.closest("[data-fermer]")) fermer(m); }));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll(".modale.ouverte").forEach(fermer); });
+
+    // ---- Connexion
+    async function demarrer() {
+      const u = await API.session();
+      $("#form-connexion").hidden = !!u; $("#tableau").hidden = !u;
+      $("#compte").innerHTML = u ? `<span style="font-size:.85rem;color:#cfe5dc" class="masquer-mobile">${echapper(u.email)}</span><button class="btn btn-blanc btn-petit" id="deco">Déconnexion</button>` : "";
+      if (u) { $("#deco").onclick = async () => { await API.deconnexion(); demarrer(); }; charger(); }
+    }
+    $("#form-connexion").addEventListener("submit", async (e) => {
+      e.preventDefault(); const m = $("#co-msg"); m.hidden = true;
+      try { await API.connexion($("#a-email").value, $("#a-mdp").value); demarrer(); }
+      catch (err) { m.textContent = err.message; m.hidden = false; }
+    });
+
+    // ---- Onglets
+    document.querySelectorAll("[data-onglet]").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll("[data-onglet]").forEach((x) => x.classList.toggle("actif", x === b));
+      document.querySelectorAll("[data-panneau]").forEach((p) => p.hidden = p.dataset.panneau !== b.dataset.onglet);
+    }));
+
+    async function charger() {
+      [CAND, OFFRES, RDV] = await Promise.all([API.listerCandidatures(), API.listerOffres({ toutes: true }), API.listerRdv()]);
+      const auj = new Date().toISOString().slice(0, 10);
+      const actives = OFFRES.filter((o) => o.publiee && (!o.date_limite || o.date_limite >= auj)).length;
+      $("#kpis").innerHTML = [
+        [CAND.length, "Candidatures reçues"],
+        [CAND.filter((c) => c.statut === "recue").length, "À examiner"],
+        [actives, "Offres en ligne"],
+        [RDV.filter((r) => !r.traite).length, "Rendez-vous à rappeler"]
+      ].map(([n, l]) => `<div class="kpi"><strong>${n}</strong><span>${l}</span></div>`).join("");
+      $("#c-cand").textContent = CAND.length; $("#c-offres").textContent = OFFRES.length; $("#c-rdv").textContent = RDV.filter((r) => !r.traite).length;
+      $("#f-offre").innerHTML = '<option value="">Toutes les offres</option><option value="spontanee">Candidatures spontanées</option>' + OFFRES.map((o) => `<option value="${o.id}">${echapper(o.titre)}</option>`).join("");
+      tableCand(); tableOffres(); tableRdv();
+    }
+
+    const poste = (c) => c.offres?.titre || c.poste_souhaite || "Candidature spontanée";
+
+    function tableCand() {
+      const q = $("#f-q").value.trim().toLowerCase(), s = $("#f-statut").value, o = $("#f-offre").value;
+      const l = CAND.filter((c) => (!q || `${c.nom} ${c.prenom} ${c.email} ${c.reference}`.toLowerCase().includes(q)) && (!s || c.statut === s) && (!o || (o === "spontanee" ? !c.offre_id : c.offre_id === o)));
+      $("#t-cand").innerHTML = l.length ? l.map((c) => `<tr class="cliquable" data-cand="${c.id}">
+        <td><strong>${echapper(c.reference)}</strong></td><td>${echapper(c.prenom)} ${echapper(c.nom)}<br><small style="color:var(--gris)">${echapper(c.email)}</small></td>
+        <td>${echapper(poste(c))}</td><td>${dateFr(c.created_at)}</td><td><span class="badge s-${c.statut}">${STATUTS[c.statut]}</span></td></tr>`).join("")
+        : '<tr><td colspan="5" style="text-align:center;color:var(--gris);padding:32px">Aucune candidature.</td></tr>';
+    }
+    ["#f-q", "#f-statut", "#f-offre"].forEach((s) => $(s).addEventListener("input", tableCand));
+
+    function tableOffres() {
+      $("#t-offres").innerHTML = OFFRES.length ? OFFRES.map((o) => {
+        const nb = CAND.filter((c) => c.offre_id === o.id).length;
+        const expiree = o.date_limite && o.date_limite < new Date().toISOString().slice(0, 10);
+        const etat = !o.publiee ? '<span class="badge" style="background:var(--fond-2);color:var(--gris)">Brouillon</span>' : expiree ? '<span class="badge s-non_retenue">Clôturée</span>' : '<span class="badge s-retenue">En ligne</span>';
+        return `<tr class="cliquable" data-offre="${o.id}"><td><strong>${echapper(o.titre)}</strong></td><td>${echapper(o.service || "")}</td><td>${echapper(o.type_contrat || "")}</td><td>${o.date_limite ? dateFr(o.date_limite) : "—"}</td><td>${nb}</td><td>${etat}</td></tr>`;
+      }).join("") : '<tr><td colspan="6" style="text-align:center;color:var(--gris);padding:32px">Aucune offre. Cliquez sur « Nouvelle offre ».</td></tr>';
+    }
+
+    function tableRdv() {
+      $("#t-rdv").innerHTML = RDV.length ? RDV.map((r) => `<tr><td>${dateFr(r.created_at)}</td><td>${echapper(r.nom)}${r.email ? `<br><small>${echapper(r.email)}</small>` : ""}</td>
+        <td><a href="tel:${echapper(r.telephone)}">${echapper(r.telephone)}</a></td><td>${echapper(r.service || "")}</td><td>${r.date_souhaitee ? dateFr(r.date_souhaitee) : "—"}</td>
+        <td style="max-width:260px">${echapper(r.motif || "")}</td><td><input type="checkbox" data-rdv="${r.id}" ${r.traite ? "checked" : ""} aria-label="Traité" style="width:18px;height:18px;accent-color:var(--vert-700)"></td></tr>`).join("")
+        : '<tr><td colspan="7" style="text-align:center;color:var(--gris);padding:32px">Aucune demande de rendez-vous.</td></tr>';
+    }
+    $("#t-rdv").addEventListener("change", async (e) => { const id = e.target.dataset.rdv; if (id) { await API.marquerRdv(id, e.target.checked); charger(); } });
+
+    // ---- Fiche candidature
+    $("#t-cand").addEventListener("click", (e) => { const tr = e.target.closest("[data-cand]"); if (tr) ficheCand(tr.dataset.cand); });
+    function ficheCand(id) {
+      const c = CAND.find((x) => x.id === id);
+      $("#mc-ref").textContent = "Dossier " + c.reference;
+      $("#mc-nom").textContent = `${c.prenom} ${c.nom}`;
+      const hist = [...(c.statut_historique || [])].sort((a, b) => b.created_at.localeCompare(a.created_at));
+      $("#mc-corps").innerHTML = `
+        <dl class="dl">
+          <dt>Poste</dt><dd>${echapper(poste(c))}</dd>
+          <dt>E-mail</dt><dd><a href="mailto:${echapper(c.email)}">${echapper(c.email)}</a></dd>
+          <dt>Téléphone</dt><dd><a href="tel:${echapper(c.telephone)}">${echapper(c.telephone)}</a></dd>
+          <dt>Reçue le</dt><dd>${dateFr(c.created_at)}</dd>
+          <dt>CV</dt><dd><button class="btn btn-contour btn-petit" id="voir-cv">${icone("dossier")} Ouvrir le CV</button></dd>
+          ${c.message ? `<dt>Message</dt><dd style="white-space:pre-line">${echapper(c.message)}</dd>` : ""}
+        </dl>
+        <form class="form carte" id="form-statut" style="margin-top:22px;background:var(--fond-2)">
+          <h3 style="margin:0">Mettre à jour le statut</h3>
+          <div class="champ"><label>Nouveau statut</label><select name="statut">${Object.entries(STATUTS).map(([k, v]) => `<option value="${k}" ${k === c.statut ? "selected" : ""}>${v}</option>`).join("")}</select></div>
+          <div class="champ"><label>Message pour le candidat (visible sur sa page de suivi)</label><textarea name="message" rows="3" placeholder="Ex. Entretien le 12 décembre à 10 h, au secrétariat."></textarea></div>
+          <div class="message erreur" id="st-msg" hidden></div>
+          <button class="btn btn-primaire" type="submit">Enregistrer</button>
+        </form>
+        <h4 style="margin-top:22px">Historique</h4>
+        <ul class="historique">${hist.map((h) => `<li><time>${dateFr(h.created_at)}</time><div><strong>${STATUTS[h.statut]}</strong>${h.message ? `<div class="note">${echapper(h.message)}</div>` : ""}</div></li>`).join("")}</ul>`;
+      $("#voir-cv").onclick = async () => {
+        const url = await API.lienCV(c.cv_path);
+        if (url) window.open(url, "_blank", "noopener"); else alert("Mode démonstration : le fichier « " + c.cv_path + " » n'est pas conservé.");
+      };
+      $("#form-statut").onsubmit = async (e) => {
+        e.preventDefault(); const f = e.target;
+        try { await API.changerStatut(c.id, f.statut.value, f.message.value); await charger(); ficheCand(c.id); }
+        catch (err) { $("#st-msg").textContent = err.message; $("#st-msg").hidden = false; }
+      };
+      ouvrir("m-cand");
+    }
+
+    // ---- Offres
+    const fo = $("#form-offre");
+    function ficheOffre(id) {
+      const o = OFFRES.find((x) => x.id === id) || { lieu: "Muanda", type_contrat: "CDI", publiee: true };
+      fo.reset(); $("#of-msg").hidden = true;
+      $("#mo-titre").textContent = id ? "Modifier l'offre" : "Nouvelle offre";
+      ["id", "titre", "service", "type_contrat", "lieu", "date_limite", "description", "profil"].forEach((k) => fo[k].value = o[k] || "");
+      fo.publiee.checked = !!o.publiee;
+      $("#suppr-offre").hidden = !id;
+      ouvrir("m-offre");
+    }
+    $("#nouvelle-offre").onclick = () => ficheOffre(null);
+    $("#t-offres").addEventListener("click", (e) => { const tr = e.target.closest("[data-offre]"); if (tr) ficheOffre(tr.dataset.offre); });
+    fo.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!fo.checkValidity()) { $("#of-msg").textContent = "L'intitulé et la description sont obligatoires."; $("#of-msg").hidden = false; return; }
+      const d = Object.fromEntries(new FormData(fo)); d.publiee = fo.publiee.checked; if (!d.id) delete d.id;
+      try { await API.enregistrerOffre(d); fermer($("#m-offre")); charger(); }
+      catch (err) { $("#of-msg").textContent = err.message; $("#of-msg").hidden = false; }
+    });
+    $("#suppr-offre").onclick = async () => {
+      if (!confirm("Supprimer définitivement cette offre ? Les candidatures déjà reçues sont conservées.")) return;
+      await API.supprimerOffre(fo.id.value); fermer($("#m-offre")); charger();
+    };
+
+    demarrer();
+  </script>
+</body>
+</html>
