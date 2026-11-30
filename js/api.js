@@ -1,7 +1,7 @@
 // Couche de données : Supabase si configuré, sinon mode démonstration (localStorage).
 (function () {
   const C = window.CONFIG;
-  const enLigne = !!(C.supabaseUrl && C.supabaseKey && window.supabase);
+  const configure = !!(C.supabaseUrl && C.supabaseKey);
   const TAILLE_MAX_CV = 5 * 1024 * 1024;
   const TYPES_CV = ["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"];
 
@@ -152,5 +152,10 @@
     };
   }
 
-  window.API = enLigne ? apiSupabase() : apiDemo();
+  // Base configurée mais bibliothèque non chargée (réseau) : on refuse plutôt que d'enregistrer en local.
+  function apiIndisponible() {
+    const err = async () => { throw new Error("Service momentanément indisponible. Vérifiez votre connexion et réessayez."); };
+    return new Proxy({ mode: "indisponible", session: async () => null }, { get: (o, k) => (k in o ? o[k] : err) });
+  }
+  window.API = !configure ? apiDemo() : window.supabase ? apiSupabase() : apiIndisponible();
 })();
